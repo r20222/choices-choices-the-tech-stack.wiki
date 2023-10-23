@@ -1,4 +1,51 @@
+## Componenten in Vue
+
+Het aanmaken van componenten in Vue is vrij makkelijk. Lees hieronder de stappen:
+
+1. Maak in de `src` map een nieuwe map aan genaamd `components`.
+2. Maak in deze `components` map een bestand aan hoe je het component wilt noemen, bijv. `Grafiek.vue`.
+3. Let op dat je de HTML die je schrijft altijd binnen de `<template></template>` tags schrijft.
+4. Om vervolgens het component op te halen in bijvoorbeeld de homepagina in de views map gebruik je import. Bekijk de code hieronder:
+
+```VUE
+<script>
+import TrashGraph from '../components/TrashGraph.vue'
+import ChartContinents from '../components/ChartContinents.vue'
+import ChartRiverOcean from '../components/ChartRiverOcean.vue'
+import HeaderDashboard from '../components/HeaderDashboard.vue'
+import TrashRemovedTotal from '../components/TrashRemovedTotal.vue'
+import TrashRemoved30Days from '../components/TrashRemoved30Days.vue'
+import InfoText from '../components//InfoText.vue'
+
+// Je moet de componenten die je wilt gebruiken hieronder in de export default zetten:
+export default {
+  components: {
+    TrashGraph,
+    ChartContinents,
+    ChartRiverOcean,
+    HeaderDashboard,
+    TrashRemovedTotal,
+    TrashRemoved30Days,
+    InfoText
+  },
+}
+</script>
+```
+
+5. Let op dat je de componenten die je wilt gebruiken in de export default zet.
+6. Vervolgens kan je de componenten weergeven op de volgende manier:
+
+```VUE
+<template>
+  <TrashRemovedTotal />
+  <TrashRemoved30Days />
+  <InfoText />
+</template>
+```
+
 ## ChartJS
+
+In het project maak ik in drie componenten gebruik van een grafiek die gemaakt is met ChartJS. In deze grafieken wil ik ook dynamische data zetten uit de totals API van de Ocean Cleanup.
 
 ## CosmicJS
 
