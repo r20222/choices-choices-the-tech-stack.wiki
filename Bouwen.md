@@ -188,13 +188,20 @@ Na het aanmaken van een nieuw project in cosmic kan je makkelijk velden toevoege
 
 Wat ik heel handig vind is de sidebar met developer tools, hierin kan je snel vinden hoe je data kan ophalen, en ook kan je kiezen hoe je het wilt ophalen. Bekijk hieronder waar je de developer tools kan vinden en hoe het eruit ziet:
 
-![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/d1542de2-1ea9-49a6-95fd-f0a6012cf334)
-
-![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/be0a9475-6561-4287-bc15-702434c3c052)
+<img src="https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/d1542de2-1ea9-49a6-95fd-f0a6012cf334" width="600" alt="CosmicJS">
 
 
+<img src="https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/be0a9475-6561-4287-bc15-702434c3c052" width="600" alt="CosmicJS">
 
 
+### Voordelen & Nadelen Cosmic
+
+**Voordelen**
+* De data is makkelijk op te halen in je project. Je kan dit zelfs op verschillende manieren doen.
+* Het is makkelijk om data toe te voegen.
+
+**Nadelen**
+* Je kan geen geo coördinaties toevoegen zoals in bijvoorbeeld Hygraph wel kan.
 
 ***
 
