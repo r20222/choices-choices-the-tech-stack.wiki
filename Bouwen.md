@@ -47,6 +47,53 @@ export default {
 
 In het project maak ik in drie componenten gebruik van een grafiek die gemaakt is met ChartJS. In deze grafieken wil ik ook dynamische data zetten uit de totals API van de Ocean Cleanup.
 
+1. Om te beginnen is het belangrijk om de chartJS library te installeren: `npm install chart.js`.
+2. Importeer de chart library binnen de `<script setup>` van je component: `import { Chart } from 'chart.js/auto';`
+3. Maak binnen de `<template>` een canvas waarin de grafiek weergegeven gaat worden:
+
+```VUE
+<template>
+    <canvas id="line-chart" width="400" height="200" />
+</template>
+```
+4. Om de grafiek weer te geven heb je de `onMounted` functie nodig. Deze kan je importeren. Ook importeer ik alvast de `ref`, daar kom ik later op terug: `import { ref, onMounted } from 'vue';`
+5. OnMounted wordt gebruikt om de code pas uit te voeren nadat je component is gemonteerd, geïnitaliseerd en gerenderd is in de DOM. Dit kan errors voorkomen.
+6. Nu kan je in de onMounted functie de chartjs library aanroepen:
+
+```VUE
+onMounted(async() => {
+	const labels = [
+			1, 2, 3, 4
+		];
+
+		let data = {
+			labels: labels,
+			datasets: [
+				{
+					label: 'Trash collected in kilogram',
+					data: [ 5, 6, 7, 8
+					],
+					fill: true,
+					borderColor: 'rgb(75, 192, 192)',
+					tension: 0.1
+				}
+			]
+		};
+
+			const ctx = document.getElementById('line-chart').getContext('2d');
+			new Chart(ctx, {
+				type: 'line',
+				data: data
+			});
+});
+```
+
+Wat we in de bovenstaande code zien gebeuren is dat we de data definiëren die we de `line` grafiek willen laten weergeven. Ook koppelen we hier het canvas aan de `new Chart`.
+
+7. Als het goed is zie je nu de onderstaande grafiek verschijnen:
+![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/10620566-6c22-4128-acb4-7333c6f0bee4)
+
+
 ## CosmicJS
 
 ## Environmental variables met VITEJS
