@@ -10,6 +10,6 @@ Op [deze](https://www.trio.dev/blog/vue-vs-angular) website heb ik de twee goed 
 
 ## CMS
 
-Op [deze](https://madewithvuejs.com/blog/best-headless-cms-for-vue-js-apps) heb ik een beetje onderzocht welke CMS handig is in combinatie met Vue. Ik had gekozen voor butterCMS maar helaas lukte het mij niet om hier in te loggen met mijn Github, dat vond ik niet handig dus het daarom nog verder gezocht naar andere CMSen. Ik heb Cosmicjs gevonden, en op hun website staat dat deze CMS heel goed samengaat met Vue. Daarom ga ik nu deze CMS proberen:
+Op [deze](https://madewithvuejs.com/blog/best-headless-cms-for-vue-js-apps) website heb ik een beetje onderzocht welke CMS handig is in combinatie met Vue. Ik had gekozen voor butterCMS maar helaas lukte het mij niet om hier in te loggen met mijn Github, dat vond ik niet handig dus heb ik daarom nog verder gezocht naar andere CMSen. Ik heb Cosmicjs gevonden, en op hun website staat dat deze CMS heel goed samengaat met Vue. Daarom ga ik nu deze CMS proberen:
 
 ![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/1c1bd8cd-e03d-4702-9415-862aa06e2f6a)
