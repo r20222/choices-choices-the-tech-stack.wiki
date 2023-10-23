@@ -45,7 +45,9 @@ export default {
 
 ## ChartJS
 
-In het project maak ik in drie componenten gebruik van een grafiek die gemaakt is met ChartJS. In deze grafieken wil ik ook dynamische data zetten uit de totals API van de Ocean Cleanup.
+In het project maak ik in drie componenten gebruik van een grafiek die gemaakt is met ChartJS. In deze grafieken wil ik ook dynamische data zetten uit de totals API van de Ocean Cleanup. Lees hieronder het stappenplan voor het weergeven van een grafiek, en ook hoe je de grafiek dynamische data kan laten weergeven:
+
+### ChartJS grafiek zonder dynamische data
 
 1. Om te beginnen is het belangrijk om de chartJS library te installeren: `npm install chart.js`.
 2. Importeer de chart library binnen de `<script setup>` van je component: `import { Chart } from 'chart.js/auto';`
@@ -93,6 +95,76 @@ Wat we in de bovenstaande code zien gebeuren is dat we de data definiëren die w
 7. Als het goed is zie je nu de onderstaande grafiek verschijnen:
 ![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/10620566-6c22-4128-acb4-7333c6f0bee4)
 
+### ChartJS grafiek met dynamische data
+
+1. Om de grafiek dynamische data mee te geven uit de totals API moeten we eerst de API data fetchen. Bekijk de onderstaande code:
+
+```VUE
+const totalData = ref(null); // Start met een null-waarde om aan te geven dat er nog geen data is.
+
+async function getData() {
+  try {
+    const res = await fetch("https://example/total");
+    if (res.ok) {
+      const tData = await res.json();
+      totalData.value = tData;
+    } else {
+      // Als de API-aanroep niet succesvol is, behandel de fout hier.
+      console.error("Fout bij het ophalen van gegevens. Statuscode: " + res.status);
+    }
+  } catch (error) {
+    // Als er een andere fout optreedt, behandel deze hier.
+    console.error("Er is een fout opgetreden: " + error.message);
+  }
+}
+```
+
+In de bovenstaande code zie je dat ik `ref()` gebruik. Dit is een reactiviteits referentie. Dit houdt in dat de weergave automatisch wordt bijgewerkt wanneer de gegevens wijzigen. Daarna zie je dat ik de `getData()` functie gebruik om de data van de api te fetchen. Wanneer dit correct gebeurt is geeft deze functie de opgehaalde data aan de variabele genaamd `totalData`. 
+
+2. Als de data correct gefetcht is kunnen de de functie `getData()` aanroepen binnen de `onMounted` met `async` en `await`. Async geeft aan dat de taak enige tijd kan duren om te voltooien en await wacht netjes erop tot async is voltooid voordat die verder gaat. Bekijk de onderstaande code:
+
+```VUE
+onMounted(async() => {
+
+	// Door await getData() te gebruiken binnen de onMounted-hook, zorg je ervoor dat de API-aanroep wordt voltooid voordat je de gegevens probeert te benaderen
+	await getData();
+```
+3. Daarna kan je de data weer gaan geven binnen in de grafiek door op een juiste wijze bepaalde info op te halen. Bekijk de onderstaande code en lees de comments om te zien hoe ik de data uit de API heb weten weer te geven in de grafiek:
+
+```VUE
+	// de slice -4 pakt de laatste vier months
+	const laatsteVierMaanden = totalData.value.totals.months.slice(-4);
+
+	const labels = [
+			laatsteVierMaanden[0].month,
+			laatsteVierMaanden[1].month,
+			laatsteVierMaanden[2].month,
+			laatsteVierMaanden[3].month
+		];
+
+		let data = {
+			labels: labels,
+			datasets: [
+				{
+					label: 'Trash collected in kilogram',
+					data: [ laatsteVierMaanden[0].debris_extracted,
+						laatsteVierMaanden[1].debris_extracted,
+						laatsteVierMaanden[2].debris_extracted,
+						laatsteVierMaanden[3].debris_extracted
+					],
+					fill: true,
+					borderColor: 'rgb(75, 192, 192)',
+					tension: 0.1
+				}
+			]
+		};
+
+			const ctx = document.getElementById('line-chart').getContext('2d');
+			new Chart(ctx, {
+				type: 'line',
+				data: data
+			});
+```
 
 ## CosmicJS
 
