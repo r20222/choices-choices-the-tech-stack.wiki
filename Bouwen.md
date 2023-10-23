@@ -2,7 +2,7 @@
 
 ## CosmicJS
 
-## Environmental variables in VITEJS
+## Environmental variables met VITEJS
 
 Vite is een bouwtool voor het ontwikkelen van webtoepassingen. Het kan worden gebruikt als ontwikkelingsserver en biedt een native ondersteuning voor Vue 3. 
 
@@ -28,8 +28,38 @@ const key = import.meta.env.VITE_COSMIC_KEY
 
 ## <script setup>
 
+`<script setup>` kan in vue makkelijk gebruikt worden in componenten omdat het de code makkelijk te begrijpen maakt. Chatgpt ga mij een heel duidelijk voorbeeld van het verschil tussen `<script>` en `<script setup>`. In script moet je de bijvoorbeeld de functies data en methods definieren zoals hieronder te zien is:
 
+```VUE
+<script>
+export default {
+  data() {
+    return {
+      message: 'Hello, Vue!'
+    };
+  },
+  methods: {
+    showMessage() {
+      alert(this.message);
+    }
+  }
+};
+</script>
+```
 
+Dit is met `<script setup>` niet nodig. Hierin kun je variabelen direct definieren zonder `data` en `methods` te vermelden. Ook is het schrijven van `this` niet nodig. Ook props worden automatisch herkend. Bekijk het voorbeeld hieronder:
+
+```VUE
+<script setup>
+  let message = 'Hello, Vue!';
+
+  function showMessage() {
+    alert(message);
+  }
+</script>
+```
+
+Hierdoor is het gebruik van `<script setup>` makkelijker te begrijpen en leesbaarder.
 
 
 ### Bronnen:
