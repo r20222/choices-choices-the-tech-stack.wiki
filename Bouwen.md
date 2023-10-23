@@ -43,6 +43,10 @@ export default {
 </template>
 ```
 
+
+***
+
+
 ## ChartJS
 
 In het project maak ik in drie componenten gebruik van een grafiek die gemaakt is met ChartJS. In deze grafieken wil ik ook dynamische data zetten uit de totals API van de Ocean Cleanup. Lees hieronder het stappenplan voor het weergeven van een grafiek, en ook hoe je de grafiek dynamische data kan laten weergeven:
@@ -62,7 +66,7 @@ In het project maak ik in drie componenten gebruik van een grafiek die gemaakt i
 5. OnMounted wordt gebruikt om de code pas uit te voeren nadat je component is gemonteerd, geïnitaliseerd en gerenderd is in de DOM. Dit kan errors voorkomen.
 6. Nu kan je in de onMounted functie de chartjs library aanroepen:
 
-```VUE
+```JS
 onMounted(async() => {
 	const labels = [
 			1, 2, 3, 4
@@ -93,13 +97,14 @@ onMounted(async() => {
 Wat we in de bovenstaande code zien gebeuren is dat we de data definiëren die we de `line` grafiek willen laten weergeven. Ook koppelen we hier het canvas aan de `new Chart`.
 
 7. Als het goed is zie je nu de onderstaande grafiek verschijnen:
+
 ![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/10620566-6c22-4128-acb4-7333c6f0bee4)
 
 ### ChartJS grafiek met dynamische data
 
 1. Om de grafiek dynamische data mee te geven uit de totals API moeten we eerst de API data fetchen. Bekijk de onderstaande code:
 
-```VUE
+```JS
 const totalData = ref(null); // Start met een null-waarde om aan te geven dat er nog geen data is.
 
 async function getData() {
@@ -123,15 +128,13 @@ In de bovenstaande code zie je dat ik `ref()` gebruik. Dit is een reactiviteits 
 
 2. Als de data correct gefetcht is kunnen de de functie `getData()` aanroepen binnen de `onMounted` met `async` en `await`. Async geeft aan dat de taak enige tijd kan duren om te voltooien en await wacht netjes erop tot async is voltooid voordat die verder gaat. Bekijk de onderstaande code:
 
-```VUE
+```JS
 onMounted(async() => {
-
-	// Door await getData() te gebruiken binnen de onMounted-hook, zorg je ervoor dat de API-aanroep wordt voltooid voordat je de gegevens probeert te benaderen
 	await getData();
 ```
 3. Daarna kan je de data weer gaan geven binnen in de grafiek door op een juiste wijze bepaalde info op te halen. Bekijk de onderstaande code en lees de comments om te zien hoe ik de data uit de API heb weten weer te geven in de grafiek:
 
-```VUE
+```JS
 	// de slice -4 pakt de laatste vier months
 	const laatsteVierMaanden = totalData.value.totals.months.slice(-4);
 
@@ -166,6 +169,15 @@ onMounted(async() => {
 			});
 ```
 
+4. Mijn grafiek ziet er met de dynamische data als volgt uit:
+
+![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/56b24e70-5b0d-44a3-87d1-55c476129209)
+
+
+
+***
+
+
 ## CosmicJS
 
 ## Environmental variables met VITEJS
@@ -188,6 +200,9 @@ VITE_COSMIC_KEY="example_key"
 ```JS
 const key = import.meta.env.VITE_COSMIC_KEY
 ```
+
+
+***
 
 
 ## <style scoped>
@@ -226,6 +241,9 @@ Dit is met `<script setup>` niet nodig. Hierin kun je variabelen direct definier
 ```
 
 Hierdoor is het gebruik van `<script setup>` makkelijker te begrijpen en leesbaarder.
+
+
+***
 
 
 ### Bronnen:
