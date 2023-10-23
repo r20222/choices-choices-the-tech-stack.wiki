@@ -180,6 +180,25 @@ onMounted(async() => {
 
 ## CosmicJS
 
+Als CMS heb ik CosmicJS gekozen omdat ik had gelezen dat deze CMS goed samen gaat met Vue. Het is in Cosmic vrij makkelijk om data in te voegen en het daarna in je project op te halen. Je hebt namelijk meerdere manieren van hoe je data kan ophalen. Je kan kiezen uit `REST`, `Node.js` en `://curl`. Zelf vind ik het handig om de data op te halen met de REST URL.
+
+Na het aanmaken van een nieuw project in cosmic kan je makkelijk velden toevoegen en er data inzetten. 
+
+### Developer tools
+
+Wat ik heel handig vind is de sidebar met developer tools, hierin kan je snel vinden hoe je data kan ophalen, en ook kan je kiezen hoe je het wilt ophalen. Bekijk hieronder waar je de developer tools kan vinden en hoe het eruit ziet:
+
+![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/d1542de2-1ea9-49a6-95fd-f0a6012cf334)
+
+![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/be0a9475-6561-4287-bc15-702434c3c052)
+
+
+
+
+
+***
+
+
 ## Environmental variables met VITEJS
 
 Vite is een bouwtool voor het ontwikkelen van webtoepassingen. Het kan worden gebruikt als ontwikkelingsserver en biedt een native ondersteuning voor Vue 3. 
