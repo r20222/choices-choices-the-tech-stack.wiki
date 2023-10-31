@@ -231,6 +231,40 @@ const key = import.meta.env.VITE_COSMIC_KEY
 ***
 
 
+## Dynamisch laden van data naar een pagina
+
+In mijn map component staan verschillende punten waar je op kunt klikken:
+![image](https://github.com/r20222/choices-choices-the-tech-stack/assets/101579892/ac34a051-d804-480e-ba32-6cf86995bebd)
+
+
+
+Als je op een van de punten klikt, ga je naar de interceptor pagina, bekijk het volgende stuk code:
+
+```JS
+map.on('click', 'interceptor-circles', (e) => {
+				const interceptorId = e.features[0].properties.id;
+				const coordinates = e.features[0].geometry.coordinates;
+
+				const slug = `/interceptor/${interceptorId}`;
+				window.location.href = slug;
+			});
+```
+
+In de bovenstaande code word er een functie uitgevoerd wanneer je op de interceptor-circles klikt. Elke cirkel heeft een eigen id en coördinatie. Door `window.location.href = slug` ga je naar de `/interceptor` pagina, en door de `/${interceptorId}` ga je specifiek naar de pagina met die specifieke interceptor. Het is hierbij belangrijk om de slug ook in de router map aan te geven:
+
+```JS
+ {
+      path: '/interceptor/:id',
+      name: 'interceptor',
+      component: () => import('../views/Interceptor.vue')
+    }
+```
+
+Hierboven zie je dat je het path verwacht dat daarachter een id nummer komt te staan: ` path: '/interceptor/:id',`.
+
+***
+
+
 ## <style scoped>
 
 ## <script setup>
