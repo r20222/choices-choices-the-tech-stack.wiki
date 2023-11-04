@@ -5,8 +5,7 @@ Het is de bedoeling dat we de website die we de vorige sprint voor de Ocean Clea
 
 ## Framework
 
-Ik heb gekozen voor het framework Vue.js. Ik zat eerst te twijfelen tussen Vue.js en Angular. Ik heb onderzoek gedaan tussen de twee frameworks.
-Op [deze](https://www.trio.dev/blog/vue-vs-angular) website heb ik de twee goed kunnen vergelijken. Wat mij vooral aansprak aan Vue.js is dat de speed & performance van Vue.js heel goed blijkt te zijn. Daarnaast heb ik het met klasgenoten over Angular en Vue.js gehad waarop een klasgenoot Angular sterk afraadde omdat het moeilijk is. Ook op de vergelijkingswebsite las ik dat Vue.js makkelijker te leren is. Ik heb overlegd met 2 docenten of het verstandig is om voor vue te kiezen, hier stemden ze mee in. 
+Ik heb gekozen voor het framework Vue.js. Ik zat eerst te twijfelen tussen Vue.js en Angular omdat ik binnenkort een sollicitatiegesprek had met een bedrijf dat met Angular en Vue werkt. Ik heb onderzoek gedaan tussen de twee frameworks. Op [deze](https://www.trio.dev/blog/vue-vs-angular) website heb ik de twee goed kunnen vergelijken. Wat mij vooral aansprak aan Vue.js is dat de speed & performance van Vue.js heel goed blijkt te zijn. Daarnaast heb ik het met klasgenoten over Angular en Vue.js gehad waarop een klasgenoot Angular sterk afraadde omdat het moeilijk is. Ook op de vergelijkingswebsite las ik dat Vue.js makkelijker te leren is. Ik heb overlegd met 2 docenten of het verstandig is om voor vue te kiezen, hier stemden ze mee in. 
 
 ## CMS
 
